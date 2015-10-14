@@ -46,6 +46,10 @@ A stream associated with a source or target.
 
 Returns an reactor producing contexts with source descriptions corresponding to the given directory and glob pattern. Often used to start a reactive flow.
 
+Sets: `path`, `source.path`, `source.directory`, `source.name`, `source.extension`
+
+##### Example
+
 ```coffee
 go [
   glob "src", "**/**.coffee"
@@ -54,19 +58,29 @@ go [
 ]
 ```
 
-#### readFile _directory_, _context_
+#### readFile _context_
 
-Read a file based on the given directory and `source` property of the given context. 
+Read a file based on the `source` property of the given context. 
+
+Requires: `source.path`
+
+Sets: `source.content`
 
 #### writeFile _directory_, _context_
 
 Write a file based on the given directory and the `target` property of a given context.
 
+Requires: `target.content` with either `target.path` or `path` and `target.extension`
+
+Sets: `target.content` and, if necessary, `target.path`
+
 #### compileJade _context_
 
 Compile a Jade asset described by the `source` property of the given context.
 
-Sets the `target` property of the context, including the `content` property.
+Requires: `source.content` or `source.path` (from which to read the content)
+
+Sets: `target.content`, `target.path`
 
 #### compileStylus _context_
 
