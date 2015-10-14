@@ -60,13 +60,13 @@ Compile a Jade asset described by the source property of the given context.
 
 Sets the `target` property of the context, including the `content` property.
 
-#### compileStylus
+#### compileStylus _context_
 
 Compile a Stylus asset described by the source property of the given context.
 
 Sets the `target` property of the context, including the `content` property.
 
-#### compileCoffee
+#### compileCoffee _context_
 
 Compile a CoffeeScript asset described by the source property of the given context.
 
