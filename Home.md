@@ -36,14 +36,42 @@ A stream associated with a source or target.
 
 #### glob _directory, pattern_
 
-#### readFile
+Returns an reactor producing contexts with source descriptions corresponding to the given directory and glob pattern. Often used to start a reactive flow.
 
-#### writeFile
+```coffee
+go [
+  glob "src", "**/**.coffee"
+  map compileCoffee
+  map writeFile "lib"
+]
+```
 
-#### compileJade
+#### readFile _directory_, _context_
+
+Read a file based on the given directory and `source` property of the given context. 
+
+#### writeFile _directory_, _context_
+
+Write a file based on the given directory a `target` property of a given context.
+
+#### compileJade _context_
+
+Compile a Jade asset described by the source property of the given context.
+
+Sets the `target` property of the context, including the `content` property.
 
 #### compileStylus
 
+Compile a Stylus asset described by the source property of the given context.
+
+Sets the `target` property of the context, including the `content` property.
+
 #### compileCoffee
 
-#### watchFile
+Compile a CoffeeScript asset described by the source property of the given context.
+
+Sets the `target` property of the context, including the `content` property.
+
+#### watchFile _context_
+
+Watch the file described by the `source` property of the given context. Returns a reactor that produces values whenever the file changes.
