@@ -18,7 +18,13 @@ The path of a source or target or the relative path of an asset (independent of 
 
 When used as a relative path, the extension is not included. This is so that subsequent helpers can construct a new (target) path using the relative path.
 
-For example, the `glob` helper sets the `source` property (and the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory. The `compileJade` helper sets the `extension` for the `target` to `.html`. Finally, the `writeFile` helper sets the `path` by joining a given directory, the relative path, and the extension.
+##### Example 
+
+- The `glob` helper sets the `source` property (including the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory
+
+- The `compileJade` helper sets the `target.content` to the result of the compilation and the `target.extension` to `.html`
+
+- Finally, the `writeFile` helper sets the `target.path` by joining a given directory, the relative path, and the extension
 
 #### directory
 
