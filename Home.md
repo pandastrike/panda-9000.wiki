@@ -18,6 +18,8 @@ Welcome to the panda-9000 wiki!
 
 #### glob
 
+### Helpers
+
 #### readFile
 
 #### writeFile
