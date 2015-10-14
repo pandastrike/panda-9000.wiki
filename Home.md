@@ -16,13 +16,21 @@ Description of the target of an asset. May include `path`, `extension`, `name`, 
 
 The path of a source or target or the relative path of an asset (independent of source or target).
 
-#### extension
+When used as a relative path, the extension is not included. This is so that subsequent helpers can construct a new (target) path using the relative path.
 
-The extension of a source or target, including the period. Ex: `.jpg`.
+For example, the `glob` helper sets the `source` property (and the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory. The `compileJade` helper sets the `extension` for the `target` to `.html`. Finally, the `writeFile` helper sets the `path` by joining a given directory, the relative path, and the extension.
+
+#### directory
+
+The directory of a source or target.
 
 #### name
 
 The name of a source or target.
+
+#### extension
+
+The extension of a source or target, including the period. Ex: `.jpg`.
 
 #### content
 
@@ -52,11 +60,11 @@ Read a file based on the given directory and `source` property of the given cont
 
 #### writeFile _directory_, _context_
 
-Write a file based on the given directory a `target` property of a given context.
+Write a file based on the given directory and the `target` property of a given context.
 
 #### compileJade _context_
 
-Compile a Jade asset described by the source property of the given context.
+Compile a Jade asset described by the `source` property of the given context.
 
 Sets the `target` property of the context, including the `content` property.
 
