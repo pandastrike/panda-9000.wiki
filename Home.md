@@ -8,9 +8,14 @@ The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except bu
 
 ## Helpers Reference
 
-Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. They do not need to return the context as a result: the updated context _is_ the result.
+Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. 
+They do not need to return the context as a result: the updated context _is_ the result.
 
-(This is a side-effect, which is a no-no in some functional programming circles, since it can lead to difficult to find bugs. However, we take a more pragmatic view that there are times when the benefits of allowing side-effects are worth it.)
+(This is a side-effect, which is a no-no in some functional programming circles, since it can lead to difficult to find bugs. 
+However, we take a more pragmatic view that there are times when the benefits of allowing side-effects are worth it.)
+
+Some helpers may require properties be set on a task context before they will run.
+Others guarantee that certain properties will be set.
 
 ### Task Context
 
