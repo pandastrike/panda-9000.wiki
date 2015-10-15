@@ -1,4 +1,8 @@
-Welcome to the panda-9000 wiki!
+Welcome to the panda-9000 
+
+[Helpers Reference](#helpers-reference)
+- [Task Context](#task-context)
+- [Helpers](#helpers)
 
 ## Helpers Reference
 
