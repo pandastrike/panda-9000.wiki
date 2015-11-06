@@ -1,18 +1,52 @@
 Welcome to the Panda-9000 wiki.
 
-The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except built on top of the Fairmont functional reactive programming library.
+The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except built on top of the Fairmont functional reactive programming (FRP) library.
 
 [Helpers Reference](#helpers-reference)
+- [Motivation](#motivation)
+- [Design](#design)
 - [Task Context](#task-context)
 - [Helpers](#helpers)
 
+## Motivation
+
+Functional reactive programming provides a strong basis for composing collection operations. This can trivially be extended to handle asset pipelines. For example, here is a reactive flow, without any pipeline-specific code, for compiling Jade assets into HTML.
+
+```coffee
+go [
+  glob "**/*.jade"
+  map (path) -> jade.compileFile path
+  map apply
+]
+```
+
+We can build on this by adding task helpers (ex: `compileJade`) and task dependency analysis. We no longer need a separate set of abstractions for defining tasks.
+
+## Design
+
+Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
+
+- reusable task helpers, for common actions like compiling Jade templates
+
+- a task runner, which takes into account task dependencies
+
+- a shared context object that allows helpers to interoperate
+
+Tasks are typically defined as flows that include one or more helpers, each of which updates the context object. So a compilation helper might set the `target.content` property of the context object, which, in turn, is used by a helper that writes the content to a file.
+
+### Context Objects And Side Effects
+
+Helpers update the context object instead of returning a value. Put another, they have side effects, which we rely on in subsequent helpers in the flow.
+
+Side effects are generally bad. Relying on them is even worse. However, there are also exceptions to every rule. Iterators in JavaScript rely on the side effect of advancing the iteration on each call to `next`. That is, the iterator itself changes state with each call and the new state is not part of the return value. In this case, the side effect is both intuitive and well-defined.
+
+
+
+
+
 ## Helpers Reference
 
-Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. 
-They do not need to return the context as a result: the updated context _is_ the result.
-
-(This is a side-effect, which is a no-no in some functional programming circles, since it can lead to difficult to find bugs. 
-However, we take a more pragmatic view that there are times when the benefits of allowing side-effects are worth it.)
+Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. They do not need to return the context as a result: the updated context _is_ the result.<sup><a href="#1">1</a></sup>
 
 Some helpers may require properties be set on a task context before they will run.
 Others guarantee that certain properties will be set.
