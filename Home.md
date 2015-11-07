@@ -22,6 +22,18 @@ go [
 
 We can build on this by adding task helpers (ex: `compileJade`) and task dependency analysis. We no longer need a separate set of abstractions for defining tasks.
 
+With Panda-9000, our example above looks like:
+
+```coffee
+task "compile-jade", ->
+  go [
+    glob "**/*.jade", source
+    map createContext
+    tee compileJade
+    tee writeFile target
+  ]
+```
+
 ## Design
 
 Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
@@ -34,11 +46,11 @@ Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
 
 Tasks are typically defined as flows that include one or more helpers, each of which updates the context object. So a compilation helper might set the `target.content` property of the context object, which, in turn, is used by a helper that writes the content to a file.
  
-[Helpers have side-effects—namely, updating the context object. The advantage is increased modularity and composability for helpers.](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
+[Helpers have side-effects—namely, updating the context object. The advantage is increased modularity and possibilities for composition of helpers.](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
 
 ## Helpers Reference
 
-Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. They do not need to return the context as a result: the updated context _is_ the result.<sup><a href="#1">1</a></sup>
+Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. They do not need to return the context as a result: the updated context _is_ the result.
 
 Some helpers may require properties be set on a task context before they will run.
 Others guarantee that certain properties will be set.
