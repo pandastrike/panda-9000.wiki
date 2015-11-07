@@ -34,15 +34,7 @@ Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
 
 Tasks are typically defined as flows that include one or more helpers, each of which updates the context object. So a compilation helper might set the `target.content` property of the context object, which, in turn, is used by a helper that writes the content to a file.
 
-### Context Objects And Side Effects
-
-Helpers update the context object instead of returning a value. Put another, they have side effects, which we rely on in subsequent helpers in the flow.
-
-Side effects are generally bad. Relying on them is even worse. However, there are also exceptions to every rule. Iterators in JavaScript rely on the side effect of advancing the iteration on each call to `next`. That is, the iterator itself changes state with each call and the new state is not part of the return value. In this case, the side effect is both intuitive and well-defined.
-
-
-
-
+If you're interested, you can also read about [why we chose to use a context object with side-effects]. 
 
 ## Helpers Reference
 
