@@ -33,9 +33,8 @@ Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
 - a shared context object that allows helpers to interoperate
 
 Tasks are typically defined as flows that include one or more helpers, each of which updates the context object. So a compilation helper might set the `target.content` property of the context object, which, in turn, is used by a helper that writes the content to a file.
-
-If you're interested, you can also read about 
-[why we chose to use a context object with side-effects](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
+ 
+[Helpers have side-effects—namely, updating the context object. The advantage is increased modularity and composability for helpers.](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
 
 ## Helpers Reference
 
@@ -62,11 +61,11 @@ When used as a relative path, the extension is not included. This is so that sub
 
 ##### Example 
 
-- The `glob` helper sets the `source` property (including the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory
+- The `createContext` helper creates an initial context from a path. It sets the `source` property (including the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory.
 
-- The `compileJade` helper sets the `target.content` to the result of the compilation and the `target.extension` to `.html`
+- The `compileJade` helper uses the `source.path` to read the asset from a file.
 
-- Finally, the `writeFile` helper sets the `target.path` by joining a given directory, the relative path, and the extension
+- The `writeFile` helper sets the `target.path` if it hasn't already been set.
 
 #### directory
 
@@ -82,37 +81,26 @@ The extension of a source or target, including the period. Ex: `.jpg`.
 
 #### content
 
-The content associated with a source or target.
-
-#### stream
-
-A stream associated with a source or target.
+The content associated with a source or target. May be a string or a readable stream.
 
 ### Helpers
 
-#### glob _directory, pattern_
+#### createContext _path_
 
-Returns an reactor producing contexts with source descriptions corresponding to the given directory and glob pattern. Often used to start a reactive flow.
+Returns new context object given a path.
 
-Sets: `path`, `source.path`, `source.directory`, `source.name`, `source.extension`
+Sets: `path`, `name`, `source.path`, `source.directory`, `source.name`, `source.extension`.
 
 ##### Example
 
 ```coffee
 go [
   glob "src", "**/**.coffee"
-  map compileCoffee
-  map writeFile "lib"
+  map createContext
+  tee compileCoffee
+  tee writeFile "lib"
 ]
 ```
-
-#### readFile _context_
-
-Read a file based on the `source` property of the given context. 
-
-Requires: `source.path`
-
-Sets: `source.content`
 
 #### writeFile _directory_, _context_
 
@@ -120,28 +108,24 @@ Write a file based on the given directory and the `target` property of a given c
 
 Requires: `target.content` with either `target.path` or `path` and `target.extension`
 
-Sets: `target.content` and, if necessary, `target.path`
+Sets: `target.path`, unless it's set already.
 
 #### compileJade _context_
 
 Compile a Jade asset described by the `source` property of the given context.
 
-Requires: `source.content` or `source.path` (from which to read the content)
+Requires: `source.content` or `source.path` (from which to read the content).
 
-Sets: `target.content`, `target.path`
+Sets: `target.content`.
 
 #### compileStylus _context_
 
 Compile a Stylus asset described by the source property of the given context.
 
-Sets the `target` property of the context, including the `content` property.
+Sets: `target.content`.
 
 #### compileCoffee _context_
 
 Compile a CoffeeScript asset described by the source property of the given context.
 
-Sets the `target` property of the context, including the `content` property.
-
-#### watchFile _context_
-
-Watch the file described by the `source` property of the given context. Returns a reactor that produces values whenever the file changes.
+Sets: `target.content`.
