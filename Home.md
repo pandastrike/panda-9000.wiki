@@ -6,10 +6,13 @@ The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except bu
 - [Installation](#installation)
 - [Usage](#usage)
 - [Defining Tasks](#defining-tasks)
+- [Helpers](#helpers)
+- [Reactive Programming](#reactive-programming)
 - [Motivation](#motivation)
 - [Design](#design)
-- [Task Context](#task-context)
-- [Helpers](#helpers)
+- [Task Context Reference](#task-context-reference)
+- [Helpers Reference](#helpers-reference)
+- [Status](#status)
 
 ## Installation
 
@@ -72,18 +75,15 @@ Run the task via the command-line, as before:
 p9k compile-coffee
 ```
 
+See the [Helpers references](#helpers-reference) for more about helpers.
+
 ## Reactive Programming
 
 Panda-9000 tasks are typically defined as reactive flows using the Fairmont FRP library. [You can read the Fairmont wiki to learn more.][Fairmont]
 
-## Status
-
-The Panda-9000 is currently `alpha` status, meaning it's under heavy development and not yet suitable for production use.
-
-
 ## Motivation
 
-Functional reactive programming provides a strong basis for composing collection operations. This can trivially be extended to handle asset pipelines. For example, here is a reactive flow, without any pipeline-specific code, for compiling Jade assets into HTML.
+FRP provides a strong basis for composing collection operations. This can trivially be extended to handle asset pipelines. For example, here is a reactive flow, without any pipeline-specific code, for compiling Jade assets into HTML.
 
 ```coffee
 go [
@@ -95,7 +95,7 @@ go [
 
 We can build on this by adding task helpers (ex: `compileJade`) and task dependency analysis. We no longer need a separate set of abstractions for defining tasks.
 
-With Panda-9000, our example above looks like:
+With Panda-9000, adding some helpers and a function for defining tasks, our example above looks like:
 
 ```coffee
 task "compile-jade", ->
@@ -106,6 +106,8 @@ task "compile-jade", ->
     tee writeFile target
   ]
 ```
+
+This builds naturally on the foundation provided by [Fairmont] rather than requiring a completely separate set of abstractions (and codebase).
 
 ## Design
 
@@ -128,7 +130,7 @@ Panda-9000 Helpers are simply functions that take a task context as an argument 
 Some helpers may require properties be set on a task context before they will run.
 Others guarantee that certain properties will be set.
 
-### Task Context
+### Task Context Reference
 
 #### source
 
@@ -214,5 +216,9 @@ Sets: `target.content`.
 Compile a CoffeeScript asset described by the source property of the given context.
 
 Sets: `target.content`.
+
+## Status
+
+The Panda-9000 is currently `alpha` status, meaning it's under heavy development and not yet suitable for production use.
 
 [Fairmont]:https://github.com/pandastrike/fairmont/wiki/Reactive-Programming
