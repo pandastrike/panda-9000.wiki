@@ -2,7 +2,8 @@ Welcome to the Panda-9000 wiki.
 
 The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except built on top of the Fairmont functional reactive programming (FRP) library.
 
-[Helpers Reference](#helpers-reference)
+** Table of Contents **
+
 - [Installation](#installation)
 - [Usage](#usage)
 - [Defining Tasks](#defining-tasks)
