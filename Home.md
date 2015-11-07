@@ -75,7 +75,7 @@ Run the task via the command-line, as before:
 p9k compile-coffee
 ```
 
-See the [Helpers references](#helpers-reference) for more about helpers.
+See the [API references](#reference) for more details.
 
 ## Reactive Programming
 
