@@ -11,8 +11,7 @@ The Panda 9000 is a reactive task framework, similar to Gulp or Grunt, except bu
 - [Reactive Programming](#reactive-programming)
 - [Motivation](#motivation)
 - [Design](#design)
-- [Task Context Reference](#task-context-reference)
-- [Helpers Reference](#helpers-reference)
+- [API Reference](#reference)
 - [Status](#status)
 
 ## Installation
@@ -124,14 +123,14 @@ Tasks are typically defined as flows that include one or more helpers, each of w
  
 [Helpers have side-effects—namely, updating the context object. The advantage is increased modularity and possibilities for composition of helpers.](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
 
-## Helpers Reference
+## Reference
 
 Panda-9000 Helpers are simply functions that take a task context as an argument and, optionally, modify it. They do not need to return the context as a result: the updated context _is_ the result.
 
 Some helpers may require properties be set on a task context before they will run.
 Others guarantee that certain properties will be set.
 
-### Task Context Reference
+### Task Context
 
 #### source
 
