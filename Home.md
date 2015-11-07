@@ -34,7 +34,8 @@ Panda-9000 adds three pieces to the FRP foundation provided by Fairmont:
 
 Tasks are typically defined as flows that include one or more helpers, each of which updates the context object. So a compilation helper might set the `target.content` property of the context object, which, in turn, is used by a helper that writes the content to a file.
 
-If you're interested, you can also read about [why we chose to use a context object with side-effects]. 
+If you're interested, you can also read about 
+[why we chose to use a context object with side-effects](https://github.com/pandastrike/panda-9000/wiki/Design-Discussion:-Context-Object-and-Side-Effects). 
 
 ## Helpers Reference
 
