@@ -58,21 +58,21 @@ For example, here's a simple task that will take a list of CoffeeScript files in
 
 ```coffee
 {go, async, map, glob} = require "fairmont"
-{task, compileCoffee, writeFile} = require "panda-9000"
+{task, context, coffee, write} = require "panda-9000"
 
-task "compile-coffee", async ->
+task "coffee", async ->
   yield go [
     glob "**/*.coffee", "src"
-    map createContext
-    tee compileCoffee
-    tee writeFile "lib"
+    map context "src"
+    tee coffee
+    tee write "lib"
   ]
 ```
 
 Run the task via the command-line, as before:
 
 ```
-p9k compile-coffee
+p9k coffee
 ```
 
 See the [API references](#reference) for more details.
@@ -93,7 +93,7 @@ go [
 ]
 ```
 
-We can build on this by adding task helpers (ex: `compileJade`) and task dependency analysis. We no longer need a separate set of abstractions for defining tasks.
+We can build on this by adding task helpers (ex: `jade`) and task dependency analysis. We no longer need a separate set of abstractions for defining tasks.
 
 With Panda-9000, adding some helpers and a function for defining tasks, our example above looks like:
 
@@ -101,9 +101,9 @@ With Panda-9000, adding some helpers and a function for defining tasks, our exam
 task "compile-jade", ->
   go [
     glob "**/*.jade", source
-    map createContext
-    tee compileJade
-    tee writeFile target
+    map context source
+    tee jade
+    tee write target
   ]
 ```
 
@@ -148,11 +148,11 @@ When used as a relative path, the extension is not included. This is so that sub
 
 ##### Example 
 
-- The `createContext` helper creates an initial context from a path. It sets the `source` property (including the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory.
+- The `context` helper creates an initial context from a path. It sets the `source` property (including the `path` of the source), but also sets the `path` of the context itself to the relative path to a given directory.
 
-- The `compileJade` helper uses the `source.path` to read the asset from a file.
+- The `jade` helper uses the `source.path` to read the asset from a file.
 
-- The `writeFile` helper sets the `target.path` if it hasn't already been set.
+- The `write` helper sets the `target.path` if it hasn't already been set.
 
 #### directory
 
@@ -172,7 +172,7 @@ The content associated with a source or target. May be a string or a readable st
 
 ### Helpers
 
-#### createContext _path_
+#### context _path_
 
 Returns new context object given a path.
 
@@ -189,7 +189,7 @@ go [
 ]
 ```
 
-#### writeFile _directory_, _context_
+#### write _directory_, _context_
 
 Write a file based on the given directory and the `target` property of a given context.
 
@@ -197,7 +197,7 @@ Requires: `target.content` with either `target.path` or `path` and `target.exten
 
 Sets: `target.path`, unless it's set already.
 
-#### compileJade _context_
+#### jade _context_
 
 Compile a Jade asset described by the `source` property of the given context.
 
@@ -205,13 +205,13 @@ Requires: `source.content` or `source.path` (from which to read the content).
 
 Sets: `target.content`.
 
-#### compileStylus _context_
+#### stylus _context_
 
 Compile a Stylus asset described by the source property of the given context.
 
 Sets: `target.content`.
 
-#### compileCoffee _context_
+#### coffee _context_
 
 Compile a CoffeeScript asset described by the source property of the given context.
 
